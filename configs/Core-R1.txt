@@ -1,0 +1,31 @@
+hostname Core-R1
+
+interface GigabitEthernet0/0
+ description To_Core-R2
+ ip address 10.20.2.1 255.255.255.252
+ no shutdown
+
+interface GigabitEthernet0/1
+ description To_Dist-SW1
+ ip address 10.20.2.5 255.255.255.252
+ no shutdown
+
+interface GigabitEthernet0/2
+ description To_Dist-SW2
+ ip address 10.20.2.9 255.255.255.252
+ no shutdown
+
+interface Serial0/3/0
+ description Backup_WAN_1.544Mbps_To_Edge-WAN
+ ip address 10.20.2.21 255.255.255.252
+ bandwidth 1544
+ clock rate 2000000
+ no shutdown
+
+router ospf 1
+ router-id 3.3.3.3
+ auto-cost reference-bandwidth 1000
+ network 10.20.2.0 0.0.0.3 area 0
+ network 10.20.2.4 0.0.0.3 area 0
+ network 10.20.2.8 0.0.0.3 area 0
+ network 10.20.2.20 0.0.0.3 area 0

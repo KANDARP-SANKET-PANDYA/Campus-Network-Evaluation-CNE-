@@ -1,0 +1,29 @@
+! Controlled RIPv2 swap applied in 02_ripv2_comparison.pkt
+
+! --- Dist-SW1 & Dist-SW2 ---
+no router ospf 1
+router rip
+ version 2
+ no auto-summary
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan40
+ passive-interface Vlan50
+ network 10.0.0.0
+
+! --- Core-R1, Core-R2, Transit-R3 ---
+no router ospf 1
+router rip
+ version 2
+ no auto-summary
+ network 10.0.0.0
+
+! --- Edge-WAN ---
+no router ospf 1
+router rip
+ version 2
+ no auto-summary
+ passive-interface GigabitEthernet0/1
+ network 10.0.0.0
+ network 203.0.113.0
